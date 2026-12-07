@@ -1,0 +1,7 @@
+node_modules
+.expo
+dist
+dist-check
+web-build
+package-lock.json
+assets
