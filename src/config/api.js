@@ -31,8 +31,10 @@ function extrairHostDoMetro() {
  *
  * @returns {string} URL base terminando em `/api/v1`.
  */
+const URL_PADRAO_API = 'https://consultorio-api-ljy3.onrender.com/api/v1';
+
 function normalizarUrlApi(url) {
-  let limpa = String(url).trim().replace(/\/+$/, '');
+  let limpa = String(url || '').trim().replace(/\/+$/, '');
   limpa = limpa.replace(/^(https?):\/(?!\/)/i, '$1://');
   return limpa;
 }
@@ -40,7 +42,10 @@ function normalizarUrlApi(url) {
 function resolverBaseUrl() {
   const override = process.env.EXPO_PUBLIC_API_URL;
   if (override && String(override).trim()) {
-    return normalizarUrlApi(override);
+    const normalizada = normalizarUrlApi(override);
+    if (/^https?:\/\/.+/i.test(normalizada)) {
+      return normalizada;
+    }
   }
 
   const host = extrairHostDoMetro();
