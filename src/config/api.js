@@ -31,10 +31,16 @@ function extrairHostDoMetro() {
  *
  * @returns {string} URL base terminando em `/api/v1`.
  */
+function normalizarUrlApi(url) {
+  let limpa = String(url).trim().replace(/\/+$/, '');
+  limpa = limpa.replace(/^(https?):\/(?!\/)/i, '$1://');
+  return limpa;
+}
+
 function resolverBaseUrl() {
   const override = process.env.EXPO_PUBLIC_API_URL;
-  if (override) {
-    return override.replace(/\/+$/, '');
+  if (override && String(override).trim()) {
+    return normalizarUrlApi(override);
   }
 
   const host = extrairHostDoMetro();
